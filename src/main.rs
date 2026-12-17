@@ -1,7 +1,9 @@
 use enigo::{Enigo, Keyboard, Settings};
+use std::fs;
+use std::io::{stdin, stdout, Write};
 use std::{thread, time::Duration};
 
-static PRACTICE_STRING: &str = "This is a string that is used for testing only purposes"; // not public as it is a tmp variable
+static PRACTICE_STRING: &str = "TTTTTttttt"; // not public as it is a tmp variable
 
 pub const SHIFT: u8 = 0x02;
 pub const ALTGR: u8 = 0x40;
@@ -17,7 +19,7 @@ pub fn uk(c: char) -> Option<Key> {
     let k = |modifier, code| Some(Key { modifier, code });
     match c {
         'a'..='z' => k(0, 0x04 + (c as u8 - b'a')),
-        'A'..='Z' => k(SHIFT, 0x04 + (c as u8 - b'A')),
+        //'A'..='Z' => k(SHIFT, 0x04 + (c as u8 - b'A')), Depreciated (Capital Letters not working (#1))
         '1'..='9' => k(0, 0x1E + (c as u8 - b'1')),
         '0' => k(0, 0x27),
         ' ' => k(0, 0x2C),
@@ -68,6 +70,24 @@ pub fn encode(text: &str) -> impl Iterator<Item = Result<[Report; 2], char>> + '
 }
 
 pub fn main() {
+    // THis script taken from the STD solution of: https://users.rust-lang.org/t/how-to-get-user-input/5176/2
+    let mut password = String::new();
+    println!("Please enter some text: ");
+    let _ = stdout().flush();
+    stdin()
+        .read_line(&mut password)
+        .expect("Did not enter a correct string");
+
+    if let Some('\n') = password.chars().next_back() {
+        password.pop();
+    }
+    if let Some('\r') = password.chars().next_back() {
+        password.pop();
+    }
+
+    println!("User entered: {}", password);
+
+    // Inject
     println!("Injecting '{}' in 5...", PRACTICE_STRING);
     thread::sleep(Duration::from_secs(5));
 
