@@ -1,9 +1,9 @@
-use enigo::{Enigo, Keyboard, Settings};
-use std::fs;
-use std::io::{stdin, stdout, Write};
+use enigo::{Enigo, Keyboard, Settings}; // For injection
+use std::io::{stdin, stdout, Write}; // TMP (until C frontend is written)
 use std::{thread, time::Duration};
 
-static PRACTICE_STRING: &str = "TTTTTttttt"; // not public as it is a tmp variable
+#[allow(unused_imports)]
+use std::fs; // For reading the JSON
 
 pub const SHIFT: u8 = 0x02;
 pub const ALTGR: u8 = 0x40;
@@ -70,40 +70,58 @@ pub fn encode(text: &str) -> impl Iterator<Item = Result<[Report; 2], char>> + '
 }
 
 pub fn main() {
+    // CLI Logo because why not
+    // Homage to a good friend.
+    let banner = r#"
+              ||
+              ||________________________________________________________________________
+              ||       |     ____              _   ____             _                   \
+      [=======||=======|====| __ )  ___   ___ | |_|  _ \ _   _  ___| | ___   _ ==========|=========>
+              ||       |    |  _ \ / _ \ / _ \| __| | | | | | |/ __| |/ / | | |         /
+              ||       |    | |_) | (_) | (_) | |_| |_| | |_| | (__|   <| |_| |        /
+              ||_______|____|____/ \___/ \___/ \__|____/ \__,_|\___|_|\_\\__, |_______/
+              ||                                                         |___/
+    "#;
+    print!("\x1b[1;36m{}\x1b[0m", banner);
+
+    let mut injection: &str; // What is going to be injected
+
     // THis script taken from the STD solution of: https://users.rust-lang.org/t/how-to-get-user-input/5176/2
-    let mut password = String::new();
-    println!("Please enter some text: ");
+    let mut input = String::new();
+    println!("Inject ->: ");
     let _ = stdout().flush();
     stdin()
-        .read_line(&mut password)
+        .read_line(&mut input)
         .expect("Did not enter a correct string");
 
-    if let Some('\n') = password.chars().next_back() {
-        password.pop();
+    if let Some('\n') = input.chars().next_back() {
+        input.pop();
     }
-    if let Some('\r') = password.chars().next_back() {
-        password.pop();
+    if let Some('\r') = input.chars().next_back() {
+        input.pop();
     }
 
-    println!("User entered: {}", password);
+    println!("User entered: {}", input);
+
+    injection = &input;
 
     // Inject
-    println!("Injecting '{}' in 5...", PRACTICE_STRING);
+    println!("Injecting '{}' in 5...", injection);
     thread::sleep(Duration::from_secs(5));
 
-    for (ch, result) in PRACTICE_STRING.chars().zip(encode(PRACTICE_STRING)) {
+    for (ch, result) in injection.chars().zip(encode(injection)) {
         match result {
             Ok([down, up]) => println!("down {:02x?} - up {:02x?} - letter {:?}", down, up, ch),
 
             Err(c) => {
-                eprintln!("no key mapping for {:?}", c);
+                eprintln!("Err: no key mapping for {:?}", c);
                 return;
             }
         }
     }
 
     let mut enigo = Enigo::new(&Settings::default()).unwrap();
-    enigo.text(PRACTICE_STRING).unwrap();
+    enigo.text(injection).unwrap();
 
     println!("Done.");
 }
