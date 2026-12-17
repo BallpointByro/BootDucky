@@ -1,5 +1,5 @@
 use enigo::{Enigo, Keyboard, Settings}; // For injection
-use std::io::{stdin, stdout, Write}; // TMP (until C frontend is written)
+use std::io::{Write, stdin, stdout}; // TMP (until C frontend is written)
 use std::{thread, time::Duration};
 
 #[allow(unused_imports)]
@@ -72,9 +72,6 @@ pub fn encode(text: &str) -> impl Iterator<Item = Result<[Report; 2], char>> + '
 }
 
 pub fn main() {
-    // Open frontend (uses iced)
-    frontend::run_ui();
-
     // CLI Logo because why not
     // Homage to a good friend.
     let banner = r#"
@@ -139,4 +136,6 @@ pub fn main() {
     enigo.text(injection).unwrap();
 
     println!("Done.");
+    // Open frontend (uses iced)
+    frontend::run_ui();
 }
