@@ -5,6 +5,8 @@ use std::{thread, time::Duration};
 #[allow(unused_imports)]
 use std::fs; // For reading the JSON
 
+mod frontend; // What the user sees
+
 pub const SHIFT: u8 = 0x02;
 pub const ALTGR: u8 = 0x40;
 pub type Report = [u8; 8];
@@ -70,6 +72,9 @@ pub fn encode(text: &str) -> impl Iterator<Item = Result<[Report; 2], char>> + '
 }
 
 pub fn main() {
+    // Open frontend (uses iced)
+    frontend::run_ui();
+
     // CLI Logo because why not
     // Homage to a good friend.
     let banner = r#"
@@ -94,7 +99,7 @@ pub fn main() {
     "#;
     print!("\x1b[1;36m{}\x1b[0m", banner);
 
-    let mut injection: &str; // What is going to be injected
+    let injection: &str; // What is going to be injected
 
     // THis script taken from the STD solution of: https://users.rust-lang.org/t/how-to-get-user-input/5176/2
     let mut input = String::new();
