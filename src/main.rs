@@ -76,11 +76,21 @@ pub fn main() {
               ||
               ||________________________________________________________________________
               ||       |     ____              _   ____             _                   \
-      [=======||=======|====| __ )  ___   ___ | |_|  _ \ _   _  ___| | ___   _ ==========|=========>
+      [=======||=======|=== | __ )  ___   ___ | |_|  _ \ _   _  ___| | ___   _ ==========|=========>
               ||       |    |  _ \ / _ \ / _ \| __| | | | | | |/ __| |/ / | | |         /
               ||       |    | |_) | (_) | (_) | |_| |_| | |_| | (__|   <| |_| |        /
               ||_______|____|____/ \___/ \___/ \__|____/ \__,_|\___|_|\_\\__, |_______/
               ||                                                         |___/
+              # BOOT DUCKY - (v0.1d)
+              #--------------------------
+              # A password manager mixed with a custom linux kernal live ISO
+              #
+              # This project is inteneded for building a small lightweight password manager (via
+              # injection) and a simple operating system for on-the-go users who can't spend that
+              # long typing in passwords every 5 minutes on seperate machines.
+              #
+              # To see how it works and how to use it, visit:
+              # https://github/BallpointByro/BootDucky
     "#;
     print!("\x1b[1;36m{}\x1b[0m", banner);
 
