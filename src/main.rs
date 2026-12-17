@@ -1,7 +1,8 @@
 use enigo::{Enigo, Keyboard, Settings};
 use std::{thread, time::Duration};
 
-static PRACTICE_STRING: &str = "rah"; // not public as it is a tmp variable
+static PRACTICE_STRING: &str =
+    "crazy? I was crazy once, they put me in a rubber room, a rubber room with rats. Rats make me crazy. crazy? I was crazy once, they put me in a rubber room, a rubber room with rats. Rats make me crazy. crazy? I was crazy once, they put me in a rubber room, a rubber room with rats. Rats make me crazy. crazy? I was crazy once, they put me in a rubber room, a rubber room with rats. Rats make me crazy. "; // not public as it is a tmp variable
 
 pub const SHIFT: u8 = 0x02;
 pub const ALTGR: u8 = 0x40;
