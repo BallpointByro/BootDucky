@@ -1,4 +1,5 @@
 use enigo::{Enigo, Keyboard, Settings}; // For injection
+use rfd::FileDialog;
 use std::io::{Write, stdin, stdout}; // TMP (until C frontend is written)
 use std::{thread, time::Duration};
 
@@ -74,26 +75,7 @@ pub fn encode(text: &str) -> impl Iterator<Item = Result<[Report; 2], char>> + '
 pub fn main() {
     // CLI Logo because why not
     // Homage to a good friend.
-    let banner = r#"
-              ||
-              ||________________________________________________________________________
-              ||       |     ____              _   ____             _                   \
-      [=======||=======|=== | __ )  ___   ___ | |_|  _ \ _   _  ___| | ___   _ ==========|=========>
-              ||       |    |  _ \ / _ \ / _ \| __| | | | | | |/ __| |/ / | | |         /
-              ||       |    | |_) | (_) | (_) | |_| |_| | |_| | (__|   <| |_| |        /
-              ||_______|____|____/ \___/ \___/ \__|____/ \__,_|\___|_|\_\\__, |_______/
-              ||                                                         |___/
-              # BOOT DUCKY - (v0.1d)
-              #--------------------------
-              # A password manager mixed with a custom linux kernal live ISO
-              #
-              # This project is inteneded for building a small lightweight password manager (via
-              # injection) and a simple operating system for on-the-go users who can't spend that
-              # long typing in passwords every 5 minutes on seperate machines.
-              #
-              # To see how it works and how to use it, visit:
-              # https://github/BallpointByro/BootDucky
-    "#;
+    let banner = include_str!("bootBanner.txt");
     print!("\x1b[1;36m{}\x1b[0m", banner);
 
     let injection: &str; // What is going to be injected
@@ -136,6 +118,7 @@ pub fn main() {
     enigo.text(injection).unwrap();
 
     println!("Done.");
+
     // Open frontend (uses iced)
-    frontend::run_ui();
+    //frontend::run_ui();
 }

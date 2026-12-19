@@ -6,3 +6,4 @@ edition = "2024"
 [dependencies]
 enigo = "0.6.1"
 iced = "0.14.0"
+rfd = "0.18.0"
