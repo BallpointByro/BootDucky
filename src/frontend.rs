@@ -1,4 +1,5 @@
-use iced::widget::{button, container, float, stack};
+use iced::alignment::Horizontal;
+use iced::widget::{button, container, float, stack, text};
 use iced::{Element, Length, Size, Vector, window};
 
 pub fn run_ui() -> iced::Result {
@@ -12,11 +13,15 @@ pub fn run_ui() -> iced::Result {
         .run()
 }
 
-struct State {}
+struct State {
+    pin_string: &str,
+}
 
 impl Default for State {
     fn default() -> Self {
-        Self {}
+        Self {
+            pin_string: "Enter Pin...",
+        }
     }
 }
 
@@ -94,6 +99,7 @@ fn view(_state: &State) -> Element<'_, Message> {
     let pad_x = 100.0f32;
     let pad_y = 100.0f32;
     let dist = 45.0f32;
+    let pin_string: &str = "Enter Pin...";
 
     // Row 1
     let button_one = place_at(button("1").on_press(Message::OnePressed), pad_x, pad_y);
@@ -159,6 +165,21 @@ fn view(_state: &State) -> Element<'_, Message> {
         pad_y + (dist * 3.0),
     );
 
+    // Sign In Label
+    let button_width = 28.0f32;
+    let pin_width = (dist * 2.0) + button_width;
+
+    let pin_label = place_at(
+        container(
+            text(State::pin_string)
+                .width(Length::Fill)
+                .align_x(Horizontal::Center),
+        )
+        .width(Length::Fixed(pin_width)),
+        pad_x,
+        pad_y - (dist / 1.75),
+    );
+
     stack![
         background,
         button_one,
@@ -173,6 +194,7 @@ fn view(_state: &State) -> Element<'_, Message> {
         button_clear,
         button_zero,
         button_enter,
+        pin_label,
     ]
     .into()
 }
