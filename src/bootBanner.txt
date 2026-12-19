@@ -15,4 +15,5 @@
               # long typing in passwords every 5 minutes on seperate machines.
               #
               # To see how it works and how to use it, visit:
-              # https://github/BallpointByro/BootDucky
+              # https://github.com/BallpointByro/BootDucky
+              # https://github.com/BallpointByro/BootDucky/wiki
