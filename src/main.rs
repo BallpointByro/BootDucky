@@ -72,17 +72,59 @@ pub fn encode(text: &str) -> impl Iterator<Item = Result<[Report; 2], char>> + '
     })
 }
 
+fn hsv_to_rgb(h: f32, s: f32, v: f32) -> (u8, u8, u8) {
+    let c = v * s;
+    let x = c * (1.0 - ((h / 60.0) % 2.0 - 1.0).abs());
+    let m = v - c;
+
+    let (r1, g1, b1) = match h as u32 {
+        0..=59 => (c, x, 0.0),
+        60..=119 => (x, c, 0.0),
+        120..=179 => (0.0, c, x),
+        180..=239 => (0.0, x, c),
+        240..=299 => (x, 0.0, c),
+        _ => (c, 0.0, x),
+    };
+
+    (
+        ((r1 + m) * 255.0) as u8,
+        ((g1 + m) * 255.0) as u8,
+        ((b1 + m) * 255.0) as u8,
+    )
+}
+
+fn print_rainbow_banner(text: &str) {
+    let max_width = text
+        .lines()
+        .map(|line| line.chars().count())
+        .max()
+        .unwrap_or(1) as f32;
+
+    for line in text.lines() {
+        for (col, ch) in line.chars().enumerate() {
+            if ch == ' ' {
+                print!(" ");
+            } else {
+                let hue = (col as f32 / max_width) * 360.0;
+                let (r, g, b) = hsv_to_rgb(hue, 0.85, 1.0);
+                print!("\x1b[1;38;2;{};{};{}m{}", r, g, b, ch);
+            }
+        }
+        println!("\x1b[0m");
+    }
+}
+
 pub fn main() {
     // CLI Logo because why not
     // Homage to a good friend.
     let banner = include_str!("bootBanner.txt");
-    print!("\x1b[1;36m{}\x1b[0m", banner);
+    print_rainbow_banner(banner);
 
     let injection: &str; // What is going to be injected
 
     // THis script taken from the STD solution of: https://users.rust-lang.org/t/how-to-get-user-input/5176/2
     let mut input = String::new();
-    println!("Inject ->: ");
+    print!("Inject ->: ");
     let _ = stdout().flush();
     stdin()
         .read_line(&mut input)
