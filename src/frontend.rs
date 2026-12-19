@@ -2,6 +2,8 @@ use iced::alignment::Horizontal;
 use iced::widget::{button, container, float, stack, text};
 use iced::{Element, Length, Size, Vector, window};
 
+const PIN: &str = "0721";
+
 pub fn run_ui() -> iced::Result {
     iced::application(State::default, update, view)
         .title("BootDucky")
@@ -14,13 +16,15 @@ pub fn run_ui() -> iced::Result {
 }
 
 struct State {
-    pin_string: &str,
+    pin_string: String,
+    tries_left: u8,
 }
 
 impl Default for State {
     fn default() -> Self {
         Self {
-            pin_string: "Enter Pin...",
+            pin_string: String::from("Enter Pin..."),
+            tries_left: 3,
         }
     }
 }
@@ -41,43 +45,81 @@ enum Message {
     EnterPressed,
 }
 
-fn update(_state: &mut State, message: Message) {
+fn update(state: &mut State, message: Message) {
+    let mut append_digit = |digit: char| {
+        if state.tries_left > 0 {
+            if state.pin_string == "Enter Pin..." {
+                state.pin_string.clear();
+            }
+            state.pin_string.push(digit);
+        } else {
+            state.pin_string = String::from("Too many incorrect attempts...");
+        }
+    };
+
     match message {
         Message::OnePressed => {
             println!("Button '1' Pressed!");
+            append_digit('1');
         }
         Message::TwoPressed => {
             println!("Button '2' Pressed!");
+            append_digit('2');
         }
         Message::ThreePressed => {
             println!("Button '3' Pressed!");
+            append_digit('3');
         }
         Message::FourPressed => {
             println!("Button '4' Pressed!");
+            append_digit('4');
         }
         Message::FivePressed => {
             println!("Button '5' Pressed!");
+            append_digit('5');
         }
         Message::SixPressed => {
             println!("Button '6' Pressed!");
+            append_digit('6');
         }
         Message::SevenPressed => {
             println!("Button '7' Pressed!");
+            append_digit('7');
         }
         Message::EightPressed => {
             println!("Button '8' Pressed!");
+
+            append_digit('8');
         }
         Message::NinePressed => {
             println!("Button '9' Pressed!");
+            append_digit('9');
         }
         Message::ClearPressed => {
             println!("Button 'Clear' Pressed!");
+            state.pin_string = String::from("Enter Pin...");
         }
         Message::ZeroPressed => {
             println!("Button '0' Pressed!");
+            append_digit('0');
         }
         Message::EnterPressed => {
             println!("Button 'Enter (<) Pressed!");
+
+            if state.pin_string == PIN {
+                println!("PIN Accepted!");
+            } else {
+                println!("Invalid PIN: {}", state.pin_string);
+                state.pin_string = String::from("Enter Pin...");
+
+                // Locking if too many incorrect attempts.
+                state.tries_left -= 1;
+                if state.tries_left <= 0 {
+                    println!("Out of tries! Locking Keys...")
+                } else {
+                    println!("Tries Left: {}", state.tries_left);
+                }
+            }
         }
     }
 }
@@ -88,18 +130,16 @@ fn place_at<'a>(widget: impl Into<Element<'a, Message>>, x: f32, y: f32) -> Elem
         .into()
 }
 
-fn view(_state: &State) -> Element<'_, Message> {
+fn view(state: &State) -> Element<'_, Message> {
     let background = container("").width(Length::Fill).height(Length::Fill);
 
     //////////////////////////
     // Sign In PIN & Answer
     ///////////////////////
     // Sign In Buttons
-    // Testing PIN: 0721
-    let pad_x = 100.0f32;
+    let pad_x = 50.0f32;
     let pad_y = 100.0f32;
     let dist = 45.0f32;
-    let pin_string: &str = "Enter Pin...";
 
     // Row 1
     let button_one = place_at(button("1").on_press(Message::OnePressed), pad_x, pad_y);
@@ -171,7 +211,7 @@ fn view(_state: &State) -> Element<'_, Message> {
 
     let pin_label = place_at(
         container(
-            text(State::pin_string)
+            text(&state.pin_string)
                 .width(Length::Fill)
                 .align_x(Horizontal::Center),
         )
