@@ -115,6 +115,9 @@ fn print_rainbow_banner(text: &str) {
 }
 
 pub fn main() {
+    // Open frontend (uses iced)
+    frontend::run_ui();
+
     // CLI Logo because why not
     // Homage to a good friend.
     let banner = include_str!("bootBanner.txt");
@@ -160,7 +163,4 @@ pub fn main() {
     enigo.text(injection).unwrap();
 
     println!("Done.");
-
-    // Open frontend (uses iced)
-    //frontend::run_ui();
 }
