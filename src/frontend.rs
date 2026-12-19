@@ -72,7 +72,7 @@ fn update(_state: &mut State, message: Message) {
             println!("Button '0' Pressed!");
         }
         Message::EnterPressed => {
-            println!("Button 'Enter (<-) Pressed!");
+            println!("Button 'Enter (<) Pressed!");
         }
     }
 }
@@ -86,6 +86,9 @@ fn place_at<'a>(widget: impl Into<Element<'a, Message>>, x: f32, y: f32) -> Elem
 fn view(_state: &State) -> Element<'_, Message> {
     let background = container("").width(Length::Fill).height(Length::Fill);
 
+    //////////////////////////
+    // Sign In PIN & Answer
+    ///////////////////////
     // Sign In Buttons
     // Testing PIN: 0721
     let pad_x = 100.0f32;
