@@ -1,5 +1,5 @@
 use iced::alignment::Horizontal;
-use iced::widget::{button, container, float, stack, text};
+use iced::widget::{button, container, float, rule, stack, text};
 use iced::{Element, Length, Size, Vector, window};
 
 const PIN: &str = "0721";
@@ -115,7 +115,8 @@ fn update(state: &mut State, message: Message) {
                 // Locking if too many incorrect attempts.
                 state.tries_left -= 1;
                 if state.tries_left <= 0 {
-                    println!("Out of tries! Locking Keys...")
+                    println!("Out of tries! Locking Keys...");
+                    std::process::exit(0);
                 } else {
                     println!("Tries Left: {}", state.tries_left);
                 }
@@ -217,8 +218,10 @@ fn view(state: &State) -> Element<'_, Message> {
         )
         .width(Length::Fixed(pin_width)),
         pad_x,
-        pad_y - (dist / 1.75),
+        pad_y - (dist / 1.75),(
     );
+
+    let vertical_seperator = place_at(container(rule::vertical(2)).height(360), pad_x + (dist * 4.0), 0.0);
 
     stack![
         background,
@@ -235,6 +238,7 @@ fn view(state: &State) -> Element<'_, Message> {
         button_zero,
         button_enter,
         pin_label,
+        vertical_seperator,
     ]
     .into()
 }
