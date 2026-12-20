@@ -218,10 +218,14 @@ fn view(state: &State) -> Element<'_, Message> {
         )
         .width(Length::Fixed(pin_width)),
         pad_x,
-        pad_y - (dist / 1.75),(
+        pad_y - (dist / 1.75),
     );
 
-    let vertical_seperator = place_at(container(rule::vertical(2)).height(360), pad_x + (dist * 4.0), 0.0);
+    let vertical_seperator = place_at(
+        container(rule::vertical(2)).height(360),
+        pad_x + (dist * 4.0),
+        0.0,
+    );
 
     stack![
         background,
