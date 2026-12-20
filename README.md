@@ -8,7 +8,8 @@ The way it works is that a JSON carries the passwords, and (as an added layer of
 Here is an example of the passwords.JSON that would contain your passwords:
 ```
 {
-  passwords: {
+  "pin": "4231",
+  "passwords": {
     [
       "Password 1": "password_1",
       "PIN": "1234"
