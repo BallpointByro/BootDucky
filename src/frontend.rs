@@ -225,7 +225,7 @@ fn view(state: &State) -> Element<'_, Message> {
         container(rule::vertical(2)).height(360),
         pad_x + (dist * 4.0),
         0.0,
-    );
+    ); // The seperator between the passwords and the pin
 
     stack![
         background,
