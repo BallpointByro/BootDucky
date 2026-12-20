@@ -227,11 +227,11 @@ fn view(state: &State) -> Element<'_, Message> {
         0.0,
     ); // The seperator between the passwords and the pin
 
-    /*
+    
     let login_notifier = place_at(
-        container()
-    )
-    */
+        container(text("Enter PIN to unlock password selection")), pad_x + (dist * 5.0), 180.0
+    ); // `180.0` is the result of 360.0 (SY) / 2.0
+    
 
     stack![
         background,
@@ -249,6 +249,7 @@ fn view(state: &State) -> Element<'_, Message> {
         button_enter,
         pin_label,
         vertical_seperator,
+        login_notifier,
     ]
     .into()
 }
