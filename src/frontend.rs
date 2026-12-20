@@ -227,6 +227,12 @@ fn view(state: &State) -> Element<'_, Message> {
         0.0,
     ); // The seperator between the passwords and the pin
 
+    /*
+    let login_notifier = place_at(
+        container()
+    )
+    */
+
     stack![
         background,
         button_one,

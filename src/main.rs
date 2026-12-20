@@ -113,15 +113,42 @@ fn print_rainbow_banner(text: &str) {
     }
 }
 
+#[allow(dead_code)]
+fn inject(to_inject: String) {
+    println!("Attempting to Inject: {}", to_inject);
+    println!("Injecting '{}' in 5...", to_inject);
+    thread::sleep(Duration::from_secs(5));
+
+    for (ch, result) in to_inject.chars().zip(encode(&to_inject)) {
+        match result {
+            Ok([down, up]) => println!("down {:02x?} - up {:02x?} - letter {:?}", down, up, ch),
+
+            Err(c) => {
+                eprintln!("Err: no key mapping for {:?}", c);
+                return;
+            }
+        }
+    }
+
+    let mut enigo = Enigo::new(&Settings::default()).unwrap();
+    enigo.text(&to_inject).unwrap();
+
+    println!("Done.");
+}
+
 pub fn main() {
+    // CLI logo
+    let banner = include_str!("bootBanner.txt");
+    print_rainbow_banner(banner);
+
     // Open frontend (uses iced)
     let _ = frontend::run_ui();
 
+    inject(String::from("hello there"));
+
+    // Undo this major comment before publish
     /*
-    // CLI Logo because why not
-    // Homage to a good friend.
-    let banner = include_str!("bootBanner.txt");
-    print_rainbow_banner(banner);
+
 
     let injection: &str; // What is going to be injected
 
@@ -145,23 +172,6 @@ pub fn main() {
     injection = &input;
 
     // Inject
-    println!("Injecting '{}' in 5...", injection);
-    thread::sleep(Duration::from_secs(5));
 
-    for (ch, result) in injection.chars().zip(encode(injection)) {
-        match result {
-            Ok([down, up]) => println!("down {:02x?} - up {:02x?} - letter {:?}", down, up, ch),
-
-            Err(c) => {
-                eprintln!("Err: no key mapping for {:?}", c);
-                return;
-            }
-        }
-    }
-
-    let mut enigo = Enigo::new(&Settings::default()).unwrap();
-    enigo.text(injection).unwrap();
-
-    println!("Done.");
     */
 }
