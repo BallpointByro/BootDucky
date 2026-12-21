@@ -1,7 +1,8 @@
 use iced::alignment::Horizontal;
 use iced::widget::{button, container, float, rule, stack, text};
 use iced::{Element, Length, Size, Vector, window};
-use std::io::{Write, stdin, stdout}; // For passwords.json reading (no writing - future versions)
+use std::fs;
+use std::path::Path;
 
 const PIN: &str = "0721";
 
@@ -130,6 +131,18 @@ fn place_at<'a>(widget: impl Into<Element<'a, Message>>, x: f32, y: f32) -> Elem
     float(widget)
         .translate(move |_bounds, _viewport| Vector::new(x, y))
         .into()
+}
+
+// If this doesn't work it may be due to the fact that I am stupid at rust and not know the
+// difference between String and &str.
+fn read_json<P: AsRef<Path>>(file: P) -> std::io::Result<()> {
+    let path = file.as_ref();
+    println!("Getting contents of: {}", path.display());
+
+    let content = fs::read_to_string(path)?;
+    println!("Contents of which: {}", content);
+
+    Ok(())
 }
 
 fn view(state: &State) -> Element<'_, Message> {
