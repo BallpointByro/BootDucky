@@ -150,11 +150,12 @@ struct Contents {
 // difference between String and &str.
 fn read_json() -> Result<(), Box<dyn std::error::Error>>{
     let content = fs::read_to_string("passwords.json")?;
-    let config: Contents = serde_json::from_str(&content)?;
+    let data: Contents = serde_json::from_str(&content)?;
 
-    println!("{}", config.name);
-    println!("{}", config.port);
-    println!("{}", config.debug);
+    println!("Master PIN: {}", data.pin);
+    for entry in &data.passwords {
+        println!("{} -> password: {}, pin: {}.", entry.name, entry.password, entry.pin);
+    }
 
     Ok(())
 }
