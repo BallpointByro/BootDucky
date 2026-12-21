@@ -1,5 +1,4 @@
 use enigo::{Enigo, Keyboard, Settings}; // For injection
-use std::io::{Write, stdin, stdout}; // For passwords.json reader
 use std::{thread, time::Duration};
 
 #[allow(unused_imports)]

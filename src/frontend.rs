@@ -1,6 +1,7 @@
 use iced::alignment::Horizontal;
 use iced::widget::{button, container, float, rule, stack, text};
 use iced::{Element, Length, Size, Vector, window};
+use std::io::{Write, stdin, stdout}; // For passwords.json reading (no writing - future versions)
 
 const PIN: &str = "0721";
 
