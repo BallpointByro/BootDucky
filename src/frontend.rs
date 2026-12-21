@@ -1,8 +1,6 @@
 use iced::alignment::Horizontal;
 use iced::widget::{button, container, float, rule, stack, text};
 use iced::{Element, Length, Size, Vector, window};
-use std::fs;
-use std::path::Path;
 
 const PIN: &str = "0721";
 
