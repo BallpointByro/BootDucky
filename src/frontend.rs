@@ -133,11 +133,17 @@ fn place_at<'a>(widget: impl Into<Element<'a, Message>>, x: f32, y: f32) -> Elem
         .into()
 }
 
+#[derive(Debug, Deserialize, Clone)]
+struct PasswordEntry {
+    name: String,
+    password: String,
+    pin: String,
+}
+
 #[derive(Debug, Deserialize)]
 struct Contents {
-    name: String,
-    port: u16,
-    debug: bool,
+    pin: String,
+    passwords : Vec<PasswordEntry>,
 }
 
 // If this doesn't work it may be due to the fact that I am stupid at rust and not know the
@@ -150,7 +156,7 @@ fn read_json() -> Result<(), Box<dyn std::error::Error>>{
     println!("{}", config.port);
     println!("{}", config.debug);
 
-    Ok(());
+    Ok(())
 }
 
 fn view(state: &State) -> Element<'_, Message> {
