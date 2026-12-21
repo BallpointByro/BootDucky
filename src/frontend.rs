@@ -4,9 +4,11 @@ use iced::{Element, Length, Size, Vector, window};
 use std::fs;
 use serde::Deserialize;
 
-const PIN: &str = "0721";
+let mut master_pin: &str = "";
 
 pub fn run_ui() -> iced::Result {
+    master_pin = read_json("master_pin");
+
     iced::application(State::default, update, view)
         .title("BootDucky")
         .window(window::Settings {
@@ -108,10 +110,10 @@ fn update(state: &mut State, message: Message) {
         Message::EnterPressed => {
             println!("Button 'Enter (<) Pressed!");
 
-            if state.pin_string == PIN {
-                println!("PIN Accepted!");
+            if state.pin_string == master_pin {
+                println!("Master PIN Accepted!");
             } else {
-                println!("Invalid PIN: {}", state.pin_string);
+                println!("Invalid Master PIN: {}", state.pin_string);
                 state.pin_string = String::from("Enter Pin...");
 
                 // Locking if too many incorrect attempts.
@@ -137,7 +139,6 @@ fn place_at<'a>(widget: impl Into<Element<'a, Message>>, x: f32, y: f32) -> Elem
 struct PasswordEntry {
     name: String,
     password: String,
-    pin: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -148,16 +149,20 @@ struct Contents {
 
 // If this doesn't work it may be due to the fact that I am stupid at rust and not know the
 // difference between String and &str.
-fn read_json() -> Result<(), Box<dyn std::error::Error>>{
+fn read_json(returns: &str) -> Result<String, Box<dyn std::error::Error>>{
     let content = fs::read_to_string("passwords.json")?;
     let data: Contents = serde_json::from_str(&content)?;
 
-    println!("Master PIN: {}", data.pin);
-    for entry in &data.passwords {
-        println!("{} -> password: {}, pin: {}.", entry.name, entry.password, entry.pin);
+    match returns {
+        "master_pin" => Ok(data.pin),
+        name => {
+            if let Some(entry) = data.passwords.iter().find(|p| p.name == name) {
+                Ok(entry.password.clone())
+            } else {
+                Err(format!("No entry found for: '{}'", name).into())
+            }
+        }
     }
-
-    Ok(())
 }
 
 fn view(state: &State) -> Element<'_, Message> {
