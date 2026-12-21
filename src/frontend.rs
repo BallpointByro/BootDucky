@@ -1,14 +1,11 @@
+
 use iced::alignment::Horizontal;
 use iced::widget::{button, container, float, rule, stack, text};
 use iced::{Element, Length, Size, Vector, window};
 use std::fs;
 use serde::Deserialize;
 
-let mut master_pin: &str = "";
-
 pub fn run_ui() -> iced::Result {
-    master_pin = read_json("master_pin");
-
     iced::application(State::default, update, view)
         .title("BootDucky")
         .window(window::Settings {
@@ -22,6 +19,7 @@ pub fn run_ui() -> iced::Result {
 struct State {
     pin_string: String,
     tries_left: u8,
+    master_pin: String,
 }
 
 impl Default for State {
@@ -29,6 +27,7 @@ impl Default for State {
         Self {
             pin_string: String::from("Enter Pin..."),
             tries_left: 3,
+            master_pin: read_json("master_pin").expect("Failed to load master_pin from passwords.json"),
         }
     }
 }
@@ -92,7 +91,6 @@ fn update(state: &mut State, message: Message) {
         }
         Message::EightPressed => {
             println!("Button '8' Pressed!");
-
             append_digit('8');
         }
         Message::NinePressed => {
@@ -110,7 +108,7 @@ fn update(state: &mut State, message: Message) {
         Message::EnterPressed => {
             println!("Button 'Enter (<) Pressed!");
 
-            if state.pin_string == master_pin {
+            if state.pin_string == state.master_pin {
                 println!("Master PIN Accepted!");
             } else {
                 println!("Invalid Master PIN: {}", state.pin_string);
@@ -144,12 +142,10 @@ struct PasswordEntry {
 #[derive(Debug, Deserialize)]
 struct Contents {
     pin: String,
-    passwords : Vec<PasswordEntry>,
+    passwords: Vec<PasswordEntry>,
 }
 
-// If this doesn't work it may be due to the fact that I am stupid at rust and not know the
-// difference between String and &str.
-fn read_json(returns: &str) -> Result<String, Box<dyn std::error::Error>>{
+fn read_json(returns: &str) -> Result<String, Box<dyn std::error::Error>> {
     let content = fs::read_to_string("passwords.json")?;
     let data: Contents = serde_json::from_str(&content)?;
 
@@ -264,9 +260,10 @@ fn view(state: &State) -> Element<'_, Message> {
     // Temporary (gets removed at login)
     // And thus it is fine if it becomes uncentered, with additional changes in future versions.
     let login_notifier = place_at(
-        container(text("Enter PIN to unlock password selection")), pad_x + (dist * 5.5), 180.0
+        container(text("Enter PIN to unlock password selection")),
+        pad_x + (dist * 5.5),
+        180.0,
     ); // `180.0` is the result of 360.0 (SY) / 2.0
-    
 
     stack![
         background,
