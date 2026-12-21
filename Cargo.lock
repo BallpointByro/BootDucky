@@ -316,6 +316,7 @@ dependencies = [
  "enigo",
  "iced",
  "rfd",
+ "serde",
 ]
 
 [[package]]
