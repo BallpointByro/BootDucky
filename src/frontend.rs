@@ -227,9 +227,10 @@ fn view(state: &State) -> Element<'_, Message> {
         0.0,
     ); // The seperator between the passwords and the pin
 
-    
+    // Temporary (gets removed at login)
+    // And thus it is fine if it becomes uncentered, with extra changes.
     let login_notifier = place_at(
-        container(text("Enter PIN to unlock password selection")), pad_x + (dist * 5.0), 180.0
+        container(text("Enter PIN to unlock password selection")), pad_x + (dist * 5.5), 180.0
     ); // `180.0` is the result of 360.0 (SY) / 2.0
     
 
