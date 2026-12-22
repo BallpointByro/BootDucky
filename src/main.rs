@@ -143,7 +143,8 @@ pub fn main() {
     // Open frontend (uses iced)
     let _ = frontend::run_ui();
 
-    inject(String::from("hello there"));
+    // tmp (just for while constructing frontend
+    //inject(String::from("hello there"));
 
     // Undo this major comment before publish
     /*
