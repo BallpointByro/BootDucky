@@ -25,4 +25,4 @@ Here is an example of the passwords.JSON that would contain your passwords:
 ## Installation Instructions
 There are none currently.
 
-### Thanks for reading!
+### Thanks for reading! :3
