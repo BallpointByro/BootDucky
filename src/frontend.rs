@@ -265,6 +265,8 @@ fn view(state: &State) -> Element<'_, Message> {
         180.0,
     ); // `180.0` is the result of 360.0 (SY) / 2.0
 
+    let password_list = place_at(text(read_json("passwords")), pad_x + (dist * 4.5), 100.0);
+
     stack![
         background,
         button_one,
@@ -282,6 +284,7 @@ fn view(state: &State) -> Element<'_, Message> {
         pin_label,
         vertical_seperator,
         login_notifier,
+        password_list,
     ]
     .into()
 }
