@@ -5,6 +5,8 @@ use iced::{Element, Length, Size, Vector, window};
 use std::fs;
 use serde::Deserialize;
 
+// Merry Christmas :3
+
 pub fn run_ui() -> iced::Result {
     iced::application(State::default, update, view)
         .title("BootDucky")
