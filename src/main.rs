@@ -141,10 +141,10 @@ pub fn main() {
     print_rainbow_banner(banner);
 
     // Open frontend (uses iced)
-    let _ = frontend::run_ui();
+    //let _ = frontend::run_ui();
 
     // tmp (just for while constructing frontend
-    //inject(String::from("hello there"));
+    inject(String::from("hello there"));
 
     // Undo this major comment before publish
     /*
